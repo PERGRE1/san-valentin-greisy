@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greisy 💖</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    font-family:'Comic Sans MS', cursive;
+}
+
+body{
+    margin:0;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ffb3c6,#ffd6e0);
+    overflow:hidden;
+}
+
+/* corazones */
+.heart{
+    position:absolute;
+    animation:float 8s linear infinite;
+    opacity:.6;
+    font-size:18px;
+}
+
+@keyframes float{
+    from{transform:translateY(110vh);}
+    to{transform:translateY(-10vh);}
+}
+
+/* tarjeta */
+.card{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    background:white;
+    width:90%;
+    max-width:460px;
+    padding:28px;
+    border-radius:30px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.25);
+    z-index:10;
+}
+
+/* Snoopy */
+.snoopy{
+    width:150px;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.fade-out{
+    animation:fade 1s forwards;
+}
+
+@keyframes fade{
+    to{opacity:0; transform:scale(.8);}
+}
+
+/* brillo */
+.glow{
+    animation:glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow{
+    from{box-shadow:0 0 15px #ff8fab;}
+    to{box-shadow:0 0 35px #ff4d6d;}
+}
+
+h1{color:#ff4d6d;}
+
+button{
+    border:none;
+    padding:14px 26px;
+    border-radius:20px;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{background:#ff4d6d;color:white;}
+.no{background:#ccc;}
+
+/* galería */
+.album{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    margin-top:20px;
+    padding-bottom:10px;
+}
+
+.album img{
+    width:180px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.3);
+    transition:.3s;
+}
+
+.album img:hover{transform:scale(1.08);}
+
+/* música */
+.music{
+    position:fixed;
+    bottom:15px;
+    right:15px;
+    width:360px;
+    height:200px;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+    z-index:999;
+    display:none;
+}
+
+/* móvil */
+@media(max-width:600px){
+    .music{
+        width:90%;
+        right:5%;
+        height:190px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<30;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<div class="card" id="card">
+    <img src="snoopy.jpg" class="snoopy" id="snoopy">
+    <h1>Greisy 💖</h1>
+    <p>¿Quieres ser mi San Valentín?</p>
+
+    <button class="yes" onclick="aceptar()">Sí 💕</button>
+    <button class="no" onclick="huir()">No 😢</button>
+</div>
+
+<div class="music" id="music">
+<iframe id="player" width="100%" height="100%"
+src=""
+frameborder="0"
+allow="autoplay; encrypted-media"
+allowfullscreen></iframe>
+</div>
+
+<script>
+function huir(){
+    const b=document.querySelector(".no");
+    b.style.position="absolute";
+    b.style.left=Math.random()*220+"px";
+    b.style.top=Math.random()*180+"px";
+}
+
+function aceptar(){
+    const card=document.getElementById("card");
+    const snoopy=document.getElementById("snoopy");
+
+    snoopy.classList.add("fade-out");
+
+    setTimeout(()=>{
+        card.classList.add("glow");
+
+        card.innerHTML=`
+        <h1>💘 Sabía que dirías que sí, mi amor 💘</h1>
+
+        <p>
+        Greisy, desde que llegaste a mi vida todo cambió.  
+        Tu risa es mi lugar favorito y tus abrazos mi refugio.
+        </p>
+
+        <p>
+        Este San Valentín quiero que sepas que no solo te elijo hoy,  
+        te elijo cada día, en cada momento y en cada sonrisa.
+        </p>
+
+        <p>📅 <b>Día:</b> Sábado 14/02</p>
+        <p>⏰ <b>Hora:</b> 7:00 pm</p>
+        <p>📍 <b>Lugar:</b> Te sorprenderé mi amor &lt;3</p>
+
+        <div class="album">
+            <img src="foto1.jpg">
+            <img src="foto2.jpg">
+            <img src="foto3.jpg">
+            <img src="foto4.jpg">
+        </div>
+
+        <p style="margin-top:15px;color:#ff4d6d;">
+        Gracias por existir y por hacerme tan feliz 💖
+        </p>
+        `;
+
+        document.getElementById("music").style.display="block";
+        document.getElementById("player").src=
+        "https://www.youtube.com/embed/gyY5Z0TUWRY?autoplay=1";
+    },1000);
+}
+</script>
+
+</body>
+</html>
